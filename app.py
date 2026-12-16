@@ -30,6 +30,7 @@ db = firestore.client()
 firebase_initialized = True
 else:
 raise ValueError("未設定 FIREBASE_KEY")
+
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))mo
 del = genai.GenerativeModel("gemini-3.1-flash-lite")
 
