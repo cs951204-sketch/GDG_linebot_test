@@ -19,6 +19,17 @@ import logging
 
 # 加載 .env 文件中的變數
 load_dotenv()
+
+firebase_cred_str = os.getenv("FIREBASE_KEY")
+firebase_initialized = False
+if firebase_cred_str:
+cred_dict = json.loads(firebase_cred_str)
+cred = credentials.Certificate(cred_dict)
+initialize_app(cred)
+db = firestore.client()
+firebase_initialized = True
+else:
+raise ValueError("未設定 FIREBASE_KEY")
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))mo
 del = genai.GenerativeModel("gemini-3.1-flash-lite")
 
