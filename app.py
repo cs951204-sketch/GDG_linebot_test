@@ -1,4 +1,7 @@
 import os
+import json
+from firebase_admin import credentials, firestore,
+initialize_app
 import google.generativeai as genai
 from dotenv import load_dotenv
 from flask import Flask, request, abort
